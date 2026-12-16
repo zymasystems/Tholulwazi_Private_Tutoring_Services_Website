@@ -1,6 +1,6 @@
 (() => {
       // South African local time (UTC+2). Countdown targets 16 December 2026, 00:00.
-      const target = new Date('2026-12-16T00:00:00+02:00').getTime();
+      const target = new Date('2026-12-18T00:00:00+02:00').getTime();
       const fields = {
         days: document.getElementById('cd-days'),
         hours: document.getElementById('cd-hours'),
