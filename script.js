@@ -1,37 +1,3 @@
-(() => {
-      // South African local time (UTC+2). Countdown targets 16 December 2026, 00:00.
-      const target = new Date('2026-12-16T00:00:00+02:00').getTime();
-      const fields = {
-        days: document.getElementById('cd-days'),
-        hours: document.getElementById('cd-hours'),
-        mins: document.getElementById('cd-mins'),
-        secs: document.getElementById('cd-secs')
-      };
-
-      function updateCountdown() {
-        const remaining = target - Date.now();
-
-        if (remaining <= 0) {
-          Object.values(fields).forEach(field => field.textContent = '00');
-          document.querySelector('.launch-date').textContent = 'Our expected launch date has arrived';
-          return;
-        }
-
-        const days = Math.floor(remaining / 86400000);
-        const hours = Math.floor((remaining % 86400000) / 3600000);
-        const mins = Math.floor((remaining % 3600000) / 60000);
-        const secs = Math.floor((remaining % 60000) / 1000);
-
-        fields.days.textContent = String(days).padStart(2, '0');
-        fields.hours.textContent = String(hours).padStart(2, '0');
-        fields.mins.textContent = String(mins).padStart(2, '0');
-        fields.secs.textContent = String(secs).padStart(2, '0');
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-    })();
-
     (() => {
       const form = document.getElementById('waitlist-form');
       const status = document.getElementById('form-status');
